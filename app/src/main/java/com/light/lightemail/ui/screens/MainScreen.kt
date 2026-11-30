@@ -431,8 +431,7 @@ fun MainScreen(
                                 }
                             }
                         },
-                        windowInsets = TopAppBarDefaults.windowInsets,
-                        modifier = if (isVerySmallScreen) Modifier.height(56.dp) else Modifier
+                        windowInsets = TopAppBarDefaults.windowInsets
                     )
                 }
             },
@@ -441,8 +440,7 @@ fun MainScreen(
                     NavigationBar(
                         containerColor = MaterialTheme.colorScheme.surface,
                         contentColor = MaterialTheme.colorScheme.onSurface,
-                        windowInsets = NavigationBarDefaults.windowInsets,
-                        modifier = if (isVerySmallScreen) Modifier.height(48.dp) else if (isLP3) Modifier.height(80.dp) else if (isStandardPhone) Modifier.height(72.dp) else if (isShortScreen) Modifier.height(64.dp) else Modifier
+                        windowInsets = NavigationBarDefaults.windowInsets
                     ) {
                         val itemColors = NavigationBarItemDefaults.colors(
                             selectedIconColor = MaterialTheme.colorScheme.primary,
