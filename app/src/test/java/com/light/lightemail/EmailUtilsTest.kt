@@ -74,4 +74,13 @@ class EmailUtilsTest {
         assertTrue(isUidExisting(104L)) // Deleted email must be treated as existing so it's not re-imported
         assertFalse(isUidExisting(105L)) // Truly new email
     }
+
+    @Test
+    fun testSumUpEmlParsing() {
+        val file = java.io.File("C:/Users/Rudi/Downloads/Bedankt voor uw aankoop! - SumUp (no-reply@notification.sumu... - 2026-11-30 1456.eml")
+        if (!file.exists()) return
+        val session = javax.mail.Session.getDefaultInstance(java.util.Properties())
+        val message = javax.mail.internet.MimeMessage(session, file.inputStream())
+        assertEquals("Bedankt voor uw aankoop!", message.subject)
+    }
 }

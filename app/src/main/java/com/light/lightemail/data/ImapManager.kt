@@ -676,7 +676,8 @@ class ImapManager {
                     for ((cid, base64) in images) {
                         val encodedCid = cid.replace("@", "%40")
                         val pattern = "cid:<?(${Regex.escape(cid)}|${Regex.escape(encodedCid)})>?".toRegex(RegexOption.IGNORE_CASE)
-                        updatedHtml = updatedHtml.replace(pattern, base64)
+                        val quotedBase64 = java.util.regex.Matcher.quoteReplacement(base64)
+                        updatedHtml = updatedHtml.replace(pattern, quotedBase64)
                     }
                     html = updatedHtml
                 }

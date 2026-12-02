@@ -937,29 +937,29 @@ fun EmailDetailScreen(
                 }
             }
         } else if (email.htmlContent != null) {
-            // HTML Layout: Email Header and WebView
-            LazyColumn(
-                state = lazyListState,
+            // HTML Layout: Email Header fixed at top, WebView filling remaining height
+            Column(
                 modifier = Modifier.fillMaxSize()
             ) {
-                item(key = "header") {
-                    EmailHeader(
-                        email = email,
-                        textSize = textSize,
-                        isVerySmallScreen = isVerySmallScreen,
-                        isShortScreen = isShortScreen,
-                        hasAttachments = attachments.isNotEmpty() || email.hasAttachments,
-                        attachmentsCount = attachments.size,
-                        isAttachmentsExpanded = showAttachments,
-                        onToggleAttachments = {
-                            showAttachments = !showAttachments
-                        },
-                        onAddContact = onAddContact
-                    )
-                    HorizontalDivider()
-                }
-
-                item(key = "body") {
+                EmailHeader(
+                    email = email,
+                    textSize = textSize,
+                    isVerySmallScreen = isVerySmallScreen,
+                    isShortScreen = isShortScreen,
+                    hasAttachments = attachments.isNotEmpty() || email.hasAttachments,
+                    attachmentsCount = attachments.size,
+                    isAttachmentsExpanded = showAttachments,
+                    onToggleAttachments = {
+                        showAttachments = !showAttachments
+                    },
+                    onAddContact = onAddContact
+                )
+                HorizontalDivider()
+                Box(
+                    modifier = Modifier
+                        .weight(1f)
+                        .fillMaxWidth()
+                ) {
                     HtmlView(
                         html = email.htmlContent,
                         isDark = isDark,
@@ -1640,7 +1640,7 @@ fun HtmlView(
                         loadDataWithBaseURL("https://light-email.local/", styledHtml, "text/html", "utf-8", null)
                         lastLoadedHtml.value = styledHtml
                     }
-                } catch (e: Exception) {
+                } catch (e: Throwable) {
                     webViewError = true
                     View(context)
                 }
