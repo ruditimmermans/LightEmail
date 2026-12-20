@@ -5,13 +5,15 @@ import android.app.NotificationManager
 import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
+import android.media.AudioAttributes
+import android.net.Uri
 import android.os.Build
 import androidx.core.app.NotificationCompat
 import com.light.lightemail.MainActivity
 import com.light.lightemail.R
 
 object NotificationHelper {
-    private const val CHANNEL_ID = "new_email_channel_v2"
+    private const val CHANNEL_ID = "new_email_channel_v3"
     private const val NOTIFICATION_ID = 1
 
     fun updateNotification(context: Context, sender: String, subject: String, uid: Long, count: Int) {
@@ -19,6 +21,7 @@ object NotificationHelper {
             val notificationManager = context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
 
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                val soundUri = Uri.parse("android.resource://${context.packageName}/${R.raw.ping}")
                 val channel = NotificationChannel(
                     CHANNEL_ID,
                     context.getString(R.string.new_emails_channel_name),
@@ -28,6 +31,13 @@ object NotificationHelper {
                     enableLights(true)
                     enableVibration(true)
                     setShowBadge(true)
+                    setSound(
+                        soundUri,
+                        AudioAttributes.Builder()
+                            .setUsage(AudioAttributes.USAGE_NOTIFICATION)
+                            .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
+                            .build()
+                    )
                 }
                 notificationManager.createNotificationChannel(channel)
             }
@@ -60,8 +70,6 @@ object NotificationHelper {
                 .setContentText(subject)
                 .setNumber(count)
                 .setPriority(NotificationCompat.PRIORITY_HIGH)
-                .setDefaults(NotificationCompat.DEFAULT_ALL)
-                .setOnlyAlertOnce(true)
                 .setContentIntent(pendingIntent)
                 .setAutoCancel(true)
                 .setCategory(NotificationCompat.CATEGORY_EMAIL)
