@@ -95,8 +95,6 @@
     <string name="downloading_event">Termin wird heruntergeladen…</string>
 
     <string name="background_settings_title">Hintergrundeinstellungen</string>
-    <string name="start_on_boot_label">Beim Gerätestart ausführen</string>
-    <string name="start_on_boot_desc">Die App beim Starten des Geräts automatisch im Hintergrund ausführen.</string>
     <string name="battery_optimization_label">Unbegrenzter Akkumodus</string>
     <string name="battery_optimization_desc">Sicherstellen, dass die App im Hintergrund läuft, ohne beendet zu werden.</string>
     <string name="app_hibernation_label">App-Standby deaktivieren</string>
