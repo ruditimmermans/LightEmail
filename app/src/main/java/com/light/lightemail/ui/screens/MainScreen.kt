@@ -2308,7 +2308,6 @@ fun SettingsScreen(viewModel: EmailViewModel) {
     val themeModeVal by viewModel.themeMode.collectAsState()
     val useColorModeVal by viewModel.useColorMode.collectAsState()
     val autoCheckUpdatesVal by viewModel.autoCheckUpdates.collectAsState()
-    val startOnBootVal by viewModel.startOnBoot.collectAsState()
     val signatureVal by viewModel.signature.collectAsState()
     val updateAvailable by viewModel.updateAvailable.collectAsState()
     val updateInfo by viewModel.updateInfo.collectAsState()
@@ -2326,7 +2325,6 @@ fun SettingsScreen(viewModel: EmailViewModel) {
     var themeMode by remember { mutableStateOf(themeModeVal) }
     var useColorMode by remember { mutableStateOf(useColorModeVal) }
     var autoCheckUpdates by remember { mutableStateOf(autoCheckUpdatesVal) }
-    var startOnBoot by remember { mutableStateOf(startOnBootVal) }
     var signature by remember { mutableStateOf(signatureVal) }
     var passwordVisible by remember { mutableStateOf(false) }
 
@@ -2357,18 +2355,17 @@ fun SettingsScreen(viewModel: EmailViewModel) {
     )
 
     // Auto-save settings
-    LaunchedEffect(email, password, imapHost, smtpHost, smtpPort, senderName, textSize, headerTextSize, signature, themeMode, autoCheckUpdates, startOnBoot) {
+    LaunchedEffect(email, password, imapHost, smtpHost, smtpPort, senderName, textSize, headerTextSize, signature, themeMode, autoCheckUpdates) {
         if (email != emailVal || password != passwordVal || imapHost != imapHostVal ||
             smtpHost != smtpHostVal || smtpPort != smtpPortVal || senderName != senderNameVal ||
             textSize != textSizeVal || headerTextSize != headerTextSizeVal || signature != signatureVal || themeMode != themeModeVal ||
-            autoCheckUpdates != autoCheckUpdatesVal || startOnBoot != startOnBootVal) {
+            autoCheckUpdates != autoCheckUpdatesVal) {
             delay(1000)
             viewModel.saveSettings(
                 email, password, imapHost, smtpHost, smtpPort, senderName, textSize, headerTextSize, signature,
                 useColorMode = (themeMode != "black"),
                 themeMode = themeMode,
-                autoCheckUpdates = autoCheckUpdates,
-                startOnBoot = startOnBoot
+                autoCheckUpdates = autoCheckUpdates
             )
         }
     }
@@ -2533,19 +2530,6 @@ fun SettingsScreen(viewModel: EmailViewModel) {
         // Background Settings Section
         Text(stringResource(R.string.background_settings_title).uppercase(), fontWeight = FontWeight.Bold, fontSize = if (isVerySmallScreen) 12.sp else if (isLP3) 16.sp else 14.sp, color = Color.Gray)
         Spacer(modifier = Modifier.height(if (isVerySmallScreen) 4.dp else if (isLP3) 12.dp else 8.dp))
-
-        LightToggleRow(
-            text = stringResource(R.string.start_on_boot_label).uppercase(),
-            checked = startOnBoot,
-            onCheckedChange = { startOnBoot = it },
-            textSize = if (isVerySmallScreen) 14f else if (isLP3) 18f else 16f
-        )
-        Text(
-            text = stringResource(R.string.start_on_boot_desc),
-            fontSize = if (isVerySmallScreen) 10.sp else if (isLP3) 14.sp else 12.sp,
-            color = Color.Gray,
-            modifier = Modifier.padding(top = 2.dp, bottom = if (isVerySmallScreen) 4.dp else if (isLP3) 12.dp else 8.dp)
-        )
 
         Spacer(modifier = Modifier.height(if (isVerySmallScreen) 6.dp else if (isLP3) 24.dp else if (isShortScreen) 12.dp else 16.dp))
 

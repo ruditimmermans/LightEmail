@@ -25,12 +25,11 @@ class BootReceiver : BroadcastReceiver() {
 
             try {
                 val prefs = context.getSharedPreferences("light_email_prefs", Context.MODE_PRIVATE)
-                val startOnBoot = prefs.getBoolean("start_on_boot", true)
                 val email = prefs.getString("email", null)
                 val password = prefs.getString("password", null)
                 val host = prefs.getString("host", null)
 
-                if (startOnBoot && !email.isNullOrEmpty() && !password.isNullOrEmpty() && !host.isNullOrEmpty()) {
+                if (!email.isNullOrEmpty() && !password.isNullOrEmpty() && !host.isNullOrEmpty()) {
                     // 1. Attempt to start foreground EmailPushService
                     try {
                         val serviceIntent = Intent(context, EmailPushService::class.java)

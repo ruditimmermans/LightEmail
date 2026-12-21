@@ -74,9 +74,6 @@ class EmailViewModel(application: Application) : AndroidViewModel(application) {
     private val _autoCheckUpdates = MutableStateFlow(prefs.getBoolean("auto_check_updates", true))
     val autoCheckUpdates: StateFlow<Boolean> = _autoCheckUpdates
 
-    private val _startOnBoot = MutableStateFlow(prefs.getBoolean("start_on_boot", true))
-    val startOnBoot: StateFlow<Boolean> = _startOnBoot
-
     private val _signature = MutableStateFlow(prefs.getString("signature", "") ?: "")
     val signature: StateFlow<String> = _signature
 
@@ -183,7 +180,6 @@ class EmailViewModel(application: Application) : AndroidViewModel(application) {
                 _themeMode.value = prefs.getString("theme_mode", null) ?: if (prefs.getBoolean("use_color_mode", false)) "color" else "black"
                 _useColorMode.value = (_themeMode.value != "black")
                 _autoCheckUpdates.value = prefs.getBoolean("auto_check_updates", true)
-                _startOnBoot.value = prefs.getBoolean("start_on_boot", true)
                 _signature.value = prefs.getString("signature", "") ?: ""
                 
                 refreshEmails()
@@ -206,8 +202,7 @@ class EmailViewModel(application: Application) : AndroidViewModel(application) {
         signature: String,
         useColorMode: Boolean = false,
         themeMode: String = if (useColorMode) "color" else "black",
-        autoCheckUpdates: Boolean,
-        startOnBoot: Boolean = true
+        autoCheckUpdates: Boolean
     ) {
         _accountEmail.value = email
         _accountPassword.value = password
@@ -221,8 +216,6 @@ class EmailViewModel(application: Application) : AndroidViewModel(application) {
         _themeMode.value = themeMode
         _useColorMode.value = (themeMode != "black")
         _autoCheckUpdates.value = autoCheckUpdates
-        _startOnBoot.value = startOnBoot
-
         prefs.edit().apply {
             putString("email", email)
             putString("password", password)
@@ -237,7 +230,6 @@ class EmailViewModel(application: Application) : AndroidViewModel(application) {
             putString("theme_mode", themeMode)
             putBoolean("use_color_mode", themeMode != "black")
             putBoolean("auto_check_updates", autoCheckUpdates)
-            putBoolean("start_on_boot", startOnBoot)
             apply()
         }
         
